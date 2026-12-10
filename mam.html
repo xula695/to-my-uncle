@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بۆ مامە ئازیزەکەم | سەرچاوەی شانازی</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Kurdish / Arabic Aesthetics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'amiri': ['"Amiri"', 'serif'],
+                        'naskh': ['"Noto Naskh Arabic"', 'serif'],
+                        'vazir': ['"Vazirmatn"', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#FBF5D4',
+                            200: '#F5E6A3',
+                            300: '#EDD16B',
+                            400: '#E5BC38',
+                            500: '#D4AF37',
+                            600: '#AA8A29',
+                            700: '#80661D',
+                            800: '#574412',
+                            900: '#302408',
+                        },
+                        obsidian: {
+                            800: '#12141D',
+                            900: '#090A0F',
+                            950: '#050508',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '200% center' },
+                            '100%': { backgroundPosition: '-200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styling for luxury scrollbar & subtle glows */
+        body {
+            background-color: #050508;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(90deg, #D4AF37 0%, #FBF5D4 25%, #E5BC38 50%, #FBF5D4 75%, #D4AF37 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 6s linear infinite;
+        }
+
+        .glass-card {
+            background: rgba(18, 20, 29, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(212, 175, 55, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), inset 0 0 35px rgba(212, 175, 55, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.9s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-element.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Ambient Nebula Glow */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-gold-500 selection:text-obsidian-950">
+
+    <!-- Dynamic Canvas Background for Floating Golden Dust & Starlight -->
+    <canvas id="luxuryCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Ambient Subtle Aurora Orbs -->
+    <div class="ambient-orb w-80 h-80 sm:w-[32rem] sm:h-[32rem] bg-amber-600/30 -top-24 -right-24 animate-pulse-slow"></div>
+    <div class="ambient-orb w-72 h-72 sm:w-[28rem] sm:h-[28rem] bg-yellow-700/20 bottom-10 -left-20 animate-pulse-slow" style="animation-delay: 2.5s;"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-8 py-12 sm:py-20 flex flex-col items-center text-center">
+        
+        <!-- Royal Emblem / Crown SVG -->
+        <div class="reveal-element mb-6 animate-float">
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-card flex items-center justify-center border border-gold-400/40 shadow-[0_0_30px_rgba(212,175,55,0.25)]">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 6.5L21 7l-2.5 11H5.5L3 7l6.5 2.5L12 3z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 21h13" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Subtitle Badge -->
+        <div class="reveal-element mb-4">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-wide bg-gold-500/10 text-gold-200 border border-gold-500/30">
+                دیارییەکی پڕ لە ڕێز و خۆشەویستی
+            </span>
+        </div>
+
+        <!-- Main Hero Headline -->
+        <h1 class="reveal-element font-amiri text-4xl sm:text-6xl font-bold leading-tight mb-5 gold-text-gradient drop-shadow-sm">
+            مامە ئازیزەکەم،<br class="sm:hidden"> سەرچاوەی شانازیم
+        </h1>
+
+        <!-- Poetic Intro Paragraph -->
+        <p class="reveal-element font-naskh text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-10">
+            هەبوونی تۆ لە ژیانمدا تەنها پەیوەندییەکی خزمایەتی نییە، بەڵکو گەورەترین پشت و پەنا، سێبەری ئارامی و ڕووناکیی ڕێگامە. شانازی دەکەم کە مامێکی وەک تۆم هەیە.
+        </p>
+
+        <!-- Divider Ornament -->
+        <div class="reveal-element flex items-center justify-center w-full max-w-xs mb-12 opacity-70">
+            <div class="h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent flex-1"></div>
+            <span class="px-3 text-gold-400 text-lg">✦</span>
+            <div class="h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent flex-1"></div>
+        </div>
+
+        <!-- Three Pillars of Pride Cards -->
+        <section class="w-full grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+            <!-- Card 1 -->
+            <div class="reveal-element glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <h2 class="font-amiri text-2xl font-bold text-gold-200 mb-2">پشت و پەنای هەمیشەیی</h2>
+                <p class="font-naskh text-sm sm:text-base text-slate-300 leading-relaxed">
+                    لە هەر هەنگاوێکی سەختدا، هەبوونی تۆ هێز و متمانەم پێ دەبەخشێت کە هەرگیز هەست بە تەنیایی نەکەم.
+                </p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="reveal-element glass-card rounded-2xl p-6 text-center flex flex-col items-center" style="transition-delay: 150ms;">
+                <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <h2 class="font-amiri text-2xl font-bold text-gold-200 mb-2">سەرچاوەی ژیری</h2>
+                <p class="font-naskh text-sm sm:text-base text-slate-300 leading-relaxed">
+                    ئامۆژگاری و قسە جوانەکانت وەک چرایەکن کە ڕێگای دروستم نیشان دەدەن لە هەموو قۆناغەکانی ژیانمدا.
+                </p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="reveal-element glass-card rounded-2xl p-6 text-center flex flex-col items-center" style="transition-delay: 300ms;">
+                <div class="w-12 h-12 rounded-xl bg-gold-500/15 border border-gold-400/30 flex items-center justify-center text-gold-300 mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                </div>
+                <h2 class="font-amiri text-2xl font-bold text-gold-200 mb-2">شکۆ و سەربەرزی</h2>
+                <p class="font-naskh text-sm sm:text-base text-slate-300 leading-relaxed">
+                    ناوت و ڕەوشتە بەرزەکەت جێگەی شانازیی ئێمەیە؛ هەمیشە سەربەرزم بەوەی کە ناوم بە تۆوە دەبەسترێتەوە.
+                </p>
+            </div>
+        </section>
+
+        <!-- Interactive Quote & Blessing Box -->
+        <section class="reveal-element w-full glass-card rounded-3xl p-7 sm:p-10 mb-10 relative overflow-hidden">
+            <div class="absolute top-3 right-5 text-gold-500/20 font-amiri text-7xl select-none">”</div>
+            
+            <span class="text-xs uppercase tracking-widest text-gold-400 font-semibold block mb-3">
+                وتەی دڵ بۆ مامە
+            </span>
+            
+            <div id="quoteContainer" class="min-h-[110px] sm:min-h-[95px] flex items-center justify-center transition-opacity duration-500">
+                <p id="quoteText" class="font-amiri text-2xl sm:text-3xl text-gold-100 leading-relaxed">
+                    «مامە گیان، تۆ ئەو مرۆڤە مەزنەی کە بە بێدەنگی گەورەترین میهرەبانی دەبەخشیت و بە بوونت شکۆ بە خێزانەکەمان دەدەیت.»
+                </p>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button id="nextQuoteBtn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600 text-obsidian-950 font-bold text-sm sm:text-base shadow-[0_0_25px_rgba(212,175,55,0.4)] hover:shadow-[0_0_35px_rgba(212,175,55,0.65)] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>وتەیەکی تری جوان بخوێنەرەوە</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                </button>
+
+                <button id="copyQuoteBtn" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-gold-200 border border-gold-500/30 font-medium text-sm sm:text-base active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span id="copyBtnText">کۆپیکردنی وتەکە</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Final Blessing / Prayer Footer -->
+        <footer class="reveal-element text-center max-w-xl">
+            <p class="font-naskh text-base sm:text-lg text-gold-200/90 leading-relaxed mb-3">
+                خودای گەورە تەمەنت درێژ بکات و هەمیشە تەندروست و سەرفراز بیت، تا سێبەرت هەمیشە بەسەرمانەوە بمێنێتەوە.
+            </p>
+            <div class="text-xs sm:text-sm text-slate-400 font-vazir">
+                بە ئەوپەڕی ڕێز و خۆشەویستییەوە پێشکەشە بە مامە ئازیزەکەم ✨
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full glass-card border-gold-400 text-gold-100 text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        وتەکە بە سەرکەوتوویی کۆپی کرا ✨
+    </div>
+
+    <script>
+        /**
+         * 1. Heartfelt Kurdish (Sorani) Quotes Array for Uncle
+         */
+        const uncleQuotes = [
+            "«مامە گیان، تۆ ئەو مرۆڤە مەزنەی کە بە بێدەنگی گەورەترین میهرەبانی دەبەخشیت و بە بوونت شکۆ بە خێزانەکەمان دەدەیت.»",
+            "«هەر کاتێک باسی پیاوەتی و دڵسۆزی دەکرێت، یەکەم کەس کە دێتە یادم تۆیت مامە ئازیزەکەم؛ شانازیت پێوە دەکەم.»",
+            "«بوونی مامێکی دڵسۆز وەک تۆ، نیعمەتێکە کە هەموو ڕۆژێک سوپاسی خودای لەسەر دەکەم. هەمیشە سەربەرز بیت.»",
+            "«مامە، تۆ تەنها خزمێکی نزیک نیت، بەڵکو مامۆستای ژیان و هاوڕێی ڕۆژە سەختەکانمی.»",
+            "«سێبەری تۆ بەسەر سەرمانەوە گەورەترین ئارامییە؛ خودا تەمەنت پڕ بەرەکەت و لەشساغی بکات مامە گیان.»",
+            "«گەورەیی تۆ لە دڵفراوانی و میهرەبانییەکەتدایە؛ شانازی دەکەم کە بەشێکم لە خێزانێک تۆ گەورەکەیت.»"
+        ];
+
+        let currentQuoteIndex = 0;
+        const quoteTextEl = document.getElementById('quoteText');
+        const quoteContainerEl = document.getElementById('quoteContainer');
+        const nextQuoteBtn = document.getElementById('nextQuoteBtn');
+        const copyQuoteBtn = document.getElementById('copyQuoteBtn');
+        const toastEl = document.getElementById('toastNotification');
+
+        // Cycle quotes with smooth fade transition
+        nextQuoteBtn.addEventListener('click', () => {
+            quoteContainerEl.style.opacity = '0';
+            setTimeout(() => {
+                currentQuoteIndex = (currentQuoteIndex + 1) % uncleQuotes.length;
+                quoteTextEl.textContent = uncleQuotes[currentQuoteIndex];
+                quoteContainerEl.style.opacity = '1';
+                createBurstParticles();
+            }, 300);
+        });
+
+        // Copy quote using fallback-safe execCommand
+        copyQuoteBtn.addEventListener('click', () => {
+            const textToCopy = uncleQuotes[currentQuoteIndex];
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        function showToast() {
+            toastEl.classList.remove('opacity-0', 'translate-y-4');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toastEl.classList.add('opacity-0', 'translate-y-4');
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
+
+        /**
+         * 2. Scroll & Entrance Reveal Observer
+         */
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-element').forEach(el => observer.observe(el));
+
+        /**
+         * 3. Animated Luxury Golden Particles & Light Waves Canvas
+         */
+        const canvas = document.getElementById('luxuryCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let width, height;
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class GoldParticle {
+            constructor(isBurst = false) {
+                this.reset(isBurst);
+            }
+
+            reset(isBurst = false) {
+                if (isBurst) {
+                    this.x = width / 2 + (Math.random() - 0.5) * 120;
+                    this.y = height / 2 + (Math.random() - 0.5) * 120;
+                    this.vx = (Math.random() - 0.5) * 2.5;
+                    this.vy = (Math.random() - 0.5) * 2.5 - 0.5;
+                    this.life = 1;
+                    this.decay = 0.015 + Math.random() * 0.015;
+                    this.isBurst = true;
+                } else {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.35;
+                    this.vy = -0.2 - Math.random() * 0.45; // Gentle upward drift
+                    this.life = 1;
+                    this.decay = 0;
+                    this.isBurst = false;
+                }
+                this.size = Math.random() * 2.4 + 0.6;
+                this.alpha = Math.random() * 0.65 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.03 + 0.01;
+                this.twinklePhase = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.twinklePhase += this.twinkleSpeed;
+
+                if (this.isBurst) {
+                    this.life -= this.decay;
+                } else {
+                    if (this.y < -10) {
+                        this.y = height + 10;
+                        this.x = Math.random() * width;
+                    }
+                    if (this.x < -10) this.x = width + 10;
+                    if (this.x > width + 10) this.x = -10;
+                }
+            }
+
+            draw() {
+                const currentAlpha = (this.alpha + Math.sin(this.twinklePhase) * 0.2) * this.life;
+                if (currentAlpha <= 0) return;
+
+                ctx.save();
+                ctx.beginPath();
+                const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2.5);
+                gradient.addColorStop(0, `rgba(251, 245, 212, ${currentAlpha})`);
+                gradient.addColorStop(0.5, `rgba(212, 175, 55, ${currentAlpha * 0.7})`);
+                gradient.addColorStop(1, 'rgba(212, 175, 55, 0)');
+                
+                ctx.fillStyle = gradient;
+                ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            const count = Math.min(75, Math.floor((width * height) / 14000));
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                particles.push(new GoldParticle(false));
+            }
+        }
+
+        function createBurstParticles() {
+            for (let i = 0; i < 18; i++) {
+                particles.push(new GoldParticle(true));
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Subtle silky golden wave ribbon in background
+            const time = Date.now() * 0.0005;
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(0, height * 0.5);
+            for (let x = 0; x <= width; x += 25) {
+                const y = height * 0.5 + Math.sin(x * 0.003 + time) * 60 + Math.cos(x * 0.002 - time) * 40;
+                ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.06)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.restore();
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.update();
+                p.draw();
+                if (p.isBurst && p.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateCanvas);
+        }
+
+        window.onload = function() {
+            initParticles();
+            animateCanvas();
+        };
+    </script>
+</body>
+</html>
